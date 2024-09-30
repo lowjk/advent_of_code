@@ -1,0 +1,106 @@
+[package]
+name = "aoc_2019"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[[bin]]
+name = "day_1"
+path = "./1/main.rs"
+
+[[bin]]
+name = "day_2"
+path = "./2/main.rs"
+
+[[bin]]
+name = "day 3"
+path = "./3/main.rs"
+
+[[bin]]
+name = "day 4"
+path = "./4/main.rs"
+
+[[bin]]
+name = "day 5"
+path = "./5/main.rs"
+
+[[bin]]
+name = "day 6"
+path = "./6/main.rs"
+
+[[bin]]
+name = "day 7"
+path = "./7/main.rs"
+
+[[bin]]
+name = "day 8"
+path = "./8/main.rs"
+
+[[bin]]
+name = "day 9"
+path = "./9/main.rs"
+
+[[bin]]
+name = "day 10"
+path = "./10/main.rs"
+
+[[bin]]
+name = "day 11"
+path = "./11/main.rs"
+
+[[bin]]
+name = "day 12"
+path = "./12/main.rs"
+
+[[bin]]
+name = "day 13"
+path = "./13/main.rs"
+
+[[bin]]
+name = "day 14"
+path = "./14/main.rs"
+
+[[bin]]
+name = "day 15"
+path = "./15/main.rs"
+
+[[bin]]
+name = "day 16"
+path = "./16/main.rs"
+
+[[bin]]
+name = "day 17"
+path = "./17/main.rs"
+
+[[bin]]
+name = "day 18"
+path = "./18/main.rs"
+
+[[bin]]
+name = "day 19"
+path = "./19/main.rs"
+
+[[bin]]
+name = "day 20"
+path = "./20/main.rs"
+
+[[bin]]
+name = "day 21"
+path = "./21/main.rs"
+
+[[bin]]
+name = "day 22"
+path = "./22/main.rs"
+
+[[bin]]
+name = "day 23"
+path = "./23/main.rs"
+
+[[bin]]
+name = "day 24"
+path = "./24/main.rs"
+
+[[bin]]
+name = "day 25"
+path = "./25/main.rs"
