@@ -1,0 +1,3 @@
+[submodule "aoc_inputs"]
+	path = inputs
+	url = ./aoc_inputs/
