@@ -50,7 +50,7 @@ pub fn get_input(year: usize, day: usize) -> Result<Flatten<io::Lines<io::BufRea
             find_input_root().as_path().join(&rel_path)
         }
     };
-    dbg!(&input_file);
+
     let file = File::open(&input_file)?;
     Ok(io::BufReader::new(file).lines().flatten())
 }
@@ -65,6 +65,18 @@ mod tests {
             for line in lines {
                 println!("{line}");
             }
+        }
+    }
+
+    #[test]
+    fn sum_input() {
+        if let Ok(lines) = get_input(2020, 25) {
+            let mut sum = 0;
+            for line in lines {
+                println!("{line}");
+                sum += line.parse::<i32>().unwrap();
+            }
+            println!("Sum: {sum}");
         }
     }
 
