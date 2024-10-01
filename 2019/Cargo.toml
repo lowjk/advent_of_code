@@ -15,93 +15,93 @@ name = "day_2"
 path = "./2/main.rs"
 
 [[bin]]
-name = "day 3"
+name = "day_3"
 path = "./3/main.rs"
 
 [[bin]]
-name = "day 4"
+name = "day_4"
 path = "./4/main.rs"
 
 [[bin]]
-name = "day 5"
+name = "day_5"
 path = "./5/main.rs"
 
 [[bin]]
-name = "day 6"
+name = "day_6"
 path = "./6/main.rs"
 
 [[bin]]
-name = "day 7"
+name = "day_7"
 path = "./7/main.rs"
 
 [[bin]]
-name = "day 8"
+name = "day_8"
 path = "./8/main.rs"
 
 [[bin]]
-name = "day 9"
+name = "day_9"
 path = "./9/main.rs"
 
 [[bin]]
-name = "day 10"
+name = "day_10"
 path = "./10/main.rs"
 
 [[bin]]
-name = "day 11"
+name = "day_11"
 path = "./11/main.rs"
 
 [[bin]]
-name = "day 12"
+name = "day_12"
 path = "./12/main.rs"
 
 [[bin]]
-name = "day 13"
+name = "day_13"
 path = "./13/main.rs"
 
 [[bin]]
-name = "day 14"
+name = "day_14"
 path = "./14/main.rs"
 
 [[bin]]
-name = "day 15"
+name = "day_15"
 path = "./15/main.rs"
 
 [[bin]]
-name = "day 16"
+name = "day_16"
 path = "./16/main.rs"
 
 [[bin]]
-name = "day 17"
+name = "day_17"
 path = "./17/main.rs"
 
 [[bin]]
-name = "day 18"
+name = "day_18"
 path = "./18/main.rs"
 
 [[bin]]
-name = "day 19"
+name = "day_19"
 path = "./19/main.rs"
 
 [[bin]]
-name = "day 20"
+name = "day_20"
 path = "./20/main.rs"
 
 [[bin]]
-name = "day 21"
+name = "day_21"
 path = "./21/main.rs"
 
 [[bin]]
-name = "day 22"
+name = "day_22"
 path = "./22/main.rs"
 
 [[bin]]
-name = "day 23"
+name = "day_23"
 path = "./23/main.rs"
 
 [[bin]]
-name = "day 24"
+name = "day_24"
 path = "./24/main.rs"
 
 [[bin]]
-name = "day 25"
+name = "day_25"
 path = "./25/main.rs"
