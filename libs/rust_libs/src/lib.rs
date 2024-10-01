@@ -2,10 +2,24 @@
 
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
-use std::iter::Flatten;
 use std::io::{self, BufRead};
 use std::env;
 use std::error::Error;
+
+// Specified a trait implementation for the return value so that if the function needs to be
+// updated, other types such as Vec<String> are also valid
+pub fn get_input (year: usize, day: usize) -> Result<impl Iterator<Item = String>, Box<dyn Error>> {
+    let input_file = match parse_args(env::args()) {
+        Some(path) => path, // Use input file if provided as an argument
+        None => {           // Otherwise, retrieve input data for that year and day
+            let rel_path = year.to_string() + "/" + &day.to_string() + "/input";
+            find_input_root().as_path().join(&rel_path)
+        }
+    };
+
+    let file = File::open(&input_file)?;
+    Ok(io::BufReader::new(file).lines().flatten())
+}
 
 fn find_input_root() -> PathBuf {
     // Recurse through parent directory four times since maximum nesting is 4 levels deep
@@ -40,19 +54,6 @@ fn parse_args(mut args: impl Iterator<Item = String>) -> Option<PathBuf> {
     } else {
         None
     }
-}
-
-pub fn get_input(year: usize, day: usize) -> Result<Flatten<io::Lines<io::BufReader<File>>>, Box<dyn Error>> {
-    let input_file = match parse_args(env::args()) {
-        Some(path) => path, // Use input file if provided as an argument
-        None => {           // Otherwise, retrieve input data for that year and day
-            let rel_path = year.to_string() + "/" + &day.to_string() + "/input";
-            find_input_root().as_path().join(&rel_path)
-        }
-    };
-
-    let file = File::open(&input_file)?;
-    Ok(io::BufReader::new(file).lines().flatten())
 }
 
 #[cfg(test)]
