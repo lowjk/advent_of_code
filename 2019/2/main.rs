@@ -1,8 +1,10 @@
-use std::io;
+use aoc;
 
 fn main() {
-    let mut line = String::new();
-    io::stdin().read_line(&mut line).expect("Failed to read line");
+    let line = aoc::get_input(2019, 2)
+        .expect("No valid input given")
+        .next()
+        .expect("Input is empty");
     let intcode_program: Vec<_> = line
         .trim()
         .split(',')

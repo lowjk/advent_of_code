@@ -1,10 +1,11 @@
-use std::io;
+use aoc;
 
 fn main() {
+    let lines = aoc::get_input(2019, 1).expect("No valid input given");
     let mut part_1 = 0;
     let mut part_2 = 0;
-    for line in io::stdin().lines() {
-        let mass: i32 = line.unwrap().parse().expect("Not a number");
+    for line in lines {
+        let mass: i32 = line.parse().expect("Not a number");
 
         // Part 1: Only one iteration
         let mut fuel = calculate_fuel(mass);
