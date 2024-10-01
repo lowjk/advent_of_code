@@ -1,7 +1,11 @@
+//! Returns an iterator for the Advent of Code input data cached in the current or parent directories
+
 use std::fs::{self, File};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::iter::Flatten;
 use std::io::{self, BufRead};
+use std::env;
+use std::error::Error;
 
 fn find_input_root() -> PathBuf {
     // Recurse through parent directory four times since maximum nesting is 4 levels deep
@@ -24,10 +28,30 @@ fn find_input_root() -> PathBuf {
     panic!("Could not find Advent of Code 'input' folder");
 }
 
-pub fn get_input(year: usize, day: usize) -> io::Result<Flatten<io::Lines<io::BufReader<File>>>> {
-    let rel_path = year.to_string() + "/" + &day.to_string() + "/input";
-    let input_file = find_input_root().as_path().join(&rel_path);
-    let file = File::open(input_file)?;
+fn parse_args(mut args: impl Iterator<Item = String>) -> Option<PathBuf> {
+    args.next();    // Skip first argument which is the name of the executable
+    let filepath = match args.next() {
+        Some(path) => path,
+        None => return None,
+    };
+    let filepath = Path::new(&filepath);
+    if filepath.exists() {
+        Some(filepath.to_path_buf())
+    } else {
+        None
+    }
+}
+
+pub fn get_input(year: usize, day: usize) -> Result<Flatten<io::Lines<io::BufReader<File>>>, Box<dyn Error>> {
+    let input_file = match parse_args(env::args()) {
+        Some(path) => path, // Use input file if provided as an argument
+        None => {           // Otherwise, retrieve input data for that year and day
+            let rel_path = year.to_string() + "/" + &day.to_string() + "/input";
+            find_input_root().as_path().join(&rel_path)
+        }
+    };
+    dbg!(&input_file);
+    let file = File::open(&input_file)?;
     Ok(io::BufReader::new(file).lines().flatten())
 }
 
@@ -37,10 +61,17 @@ mod tests {
     
     #[test]
     fn print_input() {
-        if let Ok(lines) = get_input(2019, 1) {
+        if let Ok(lines) = get_input(2020, 25) {
             for line in lines {
                 println!("{line}");
             }
         }
+    }
+
+    #[test]
+    fn get_input_path() {
+        let args = vec!["_", "../../inputs/2020/25/input"];  // This input should exist in the hierarchy
+        let args = args.iter().map( |&x| x.to_string() ); 
+        assert_eq!(parse_args(args), Some(PathBuf::from(r"../../inputs/2020/25/input")));
     }
 }
