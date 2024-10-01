@@ -1,5 +1,4 @@
 [workspace]
-members = [
-    "2019",
-]
+members = ["2019"]
+exclude = ["./libs/rust_libs"]
 resolver = "2"
