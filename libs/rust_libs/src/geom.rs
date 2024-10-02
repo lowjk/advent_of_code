@@ -1,4 +1,3 @@
-use std::ops::Range;
 use std::cmp;
 use num_traits::{Num, Signed, PrimInt, FromPrimitive};
 
@@ -42,29 +41,32 @@ where
 #[derive(PartialEq, Debug)]
 pub struct Range2D<T>
 where
-    T: Num + PrimInt  + Copy
+    T: Num + PrimInt + Copy
 {
-    pub x: Range<T>,
-    pub y: Range<T>,
+    pub x: (T, T),
+    pub y: (T, T),
 }
 
 impl<T> Range2D<T> 
 where
     T: Num + FromPrimitive + PrimInt + Copy
 {
-    pub fn from(p1: &Point<T>, p2: &Point<T>) -> Self {
-        let x_min = cmp::min(p1.x, p2.x);
-        let x_max = cmp::max(p1.x, p2.x);
-        let y_min = cmp::min(p1.y, p2.y);
-        let y_max = cmp::max(p1.y, p2.y);
+    pub fn from(start: &Point<T>, end: &Point<T>) -> Self {
         Self {
-            x: x_min..(x_max + T::from_usize(1).unwrap()),
-            y: y_min..(y_max + T::from_usize(1).unwrap()),
+            x: (start.x, end.x),
+            y: (start.y, end.y),
         }
     }
 
     pub fn contains(&self, p: &Point<T>) -> bool {
-        self.x.contains(&p.x) && self.y.contains(&p.y)
+        let x_min = cmp::min(self.x.0, self.x.1);
+        let x_max = cmp::max(self.x.0, self.x.1);
+        let y_min = cmp::min(self.y.0, self.y.1);
+        let y_max = cmp::max(self.y.0, self.y.1);
+        
+        let x_range = x_min..(x_max + T::from_u32(1).unwrap());
+        let y_range = y_min..(y_max + T::from_u32(1).unwrap());
+        x_range.contains(&p.x) && y_range.contains(&p.y)
     }
 }
 
@@ -119,8 +121,8 @@ mod test {
 
         assert_eq!(range,
             Range2D {
-                x: -5..1,
-                y: 0..6,
+                x: (0, -5),
+                y: (0, 5),
             }
         );
     }
