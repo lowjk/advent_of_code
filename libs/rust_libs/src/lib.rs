@@ -8,7 +8,7 @@ use std::error::Error;
 
 // Specified a trait implementation for the return value so that if the function needs to be
 // updated, other types such as Vec<String> are also valid
-pub fn get_input (year: usize, day: usize) -> Result<impl Iterator<Item = String>, Box<dyn Error>> {
+pub fn input (year: usize, day: usize) -> Result<impl Iterator<Item = String>, Box<dyn Error>> {
     let input_file = match parse_args(env::args()) {
         Some(path) => path, // Use input file if provided as an argument
         None => {           // Otherwise, retrieve input data for that year and day
@@ -62,7 +62,7 @@ mod tests {
     
     #[test]
     fn print_input() {
-        if let Ok(lines) = get_input(2020, 25) {
+        if let Ok(lines) = input(2020, 25) {
             for line in lines {
                 println!("{line}");
             }
@@ -71,7 +71,7 @@ mod tests {
 
     #[test]
     fn sum_input() {
-        if let Ok(lines) = get_input(2020, 25) {
+        if let Ok(lines) = input(2020, 25) {
             let mut sum = 0;
             for line in lines {
                 println!("{line}");

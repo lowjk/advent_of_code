@@ -1,7 +1,7 @@
 use aoc;
 
 fn main() {
-    let line = aoc::get_input(2019, 2)
+    let line = aoc::input(2019, 2)
         .expect("No valid input given")
         .next()
         .expect("Input is empty");

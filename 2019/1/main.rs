@@ -1,7 +1,7 @@
 use aoc;
 
 fn main() {
-    let lines = aoc::get_input(2019, 1).expect("No valid input given");
+    let lines = aoc::input(2019, 1).expect("No valid input given");
     let mut part_1 = 0;
     let mut part_2 = 0;
     for line in lines {
