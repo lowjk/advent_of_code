@@ -1,6 +1,6 @@
 use std::ops::Range;
 use std::cmp;
-use num_traits::{Num, FromPrimitive, PrimInt};
+use num_traits::{Num, Signed, PrimInt, FromPrimitive};
 
 #[derive(PartialEq, Debug)]
 pub struct Point<T>
@@ -22,6 +22,20 @@ where
     pub fn displace(&mut self, x: T, y: T) {
         self.x = self.x + x;
         self.y = self.y + y ;
+    }
+}
+
+impl<T> Point<T>
+where
+    T: Num + PrimInt + Signed + Copy
+{
+    pub fn distance(&self, other: Point<T>, p: u32) -> T {
+        (self.x - other.x).abs().pow(p) +
+        (self.y - other.y).abs().pow(p)
+    }
+
+    pub fn magnitude(&self, p: u32) -> T {
+        self.x.abs().pow(p) + self.y.abs().pow(p)
     }
 }
 
@@ -75,6 +89,28 @@ mod test {
         assert_eq!(p, Point::new(12, -13));
     }
     
+    #[test]
+    fn manhattan_distance() {
+        let p1 = Point::new(-3, 3);
+
+        assert_eq!(p1.magnitude(1), 6);
+
+        let p2 = Point::new(4, 16);
+
+        assert_eq!(p1.distance(p2, 1), 20);
+    }
+
+    #[test]
+    fn square_distance() {
+        let p1 = Point::new(2, 1);
+
+        assert_eq!(p1.magnitude(2), 5);
+
+        let p2 = Point::new(5, -3);
+
+        assert_eq!(p1.distance(p2, 2), 25);
+    }
+
     #[test]
     fn create_range() {
         let p1 = Point::new(0, 0);
