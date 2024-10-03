@@ -33,12 +33,21 @@ fn main() {
     
     let min_distance = intersections
         .iter()
-        .map( |x| x.magnitude(1) )
+        .map( |(x, _)| x.magnitude(1) )
         .filter( |&x| x != 0 )
         .min()
         .unwrap();
 
     println!("Part 1: {min_distance}");
+
+    let min_steps = intersections
+        .iter()
+        .map( |(_, x)| x )
+        .filter( |&x| *x != 0 )
+        .min()
+        .unwrap();
+
+    println!("Part 2: {min_steps}");
 }
 
 fn get_directions(lines: &mut impl Iterator<Item = String>) -> Vec<String> {
@@ -84,32 +93,48 @@ fn parse_direction(direction: &str) -> (i32, i32) {
     (mag * dx, mag * dy)
 }
 
-fn find_intersections(wire_a: &[Range2D<i32>], wire_b: &[Range2D<i32>]) -> Vec<Point<i32>> {
-    let mut intersections: Vec<Point<i32>> = Vec::new();
+fn find_intersections(wire_a: &[Range2D<i32>], wire_b: &[Range2D<i32>]) -> Vec<(Point<i32>, i32)> {
+    let mut intersections: Vec<(Point<i32>, i32)> = Vec::new();
+    let mut steps_a = 0;
     for range_a in wire_a {
         let mut wire_b = wire_b.iter();
+        let mut steps_b = 0;
         while let Some(range_b) = wire_b.next() {
             // Extend both ranges to get their line intersection,
             // and see if that intersection lies within both ranges
-            let p: Point<i32>;
-
             if range_a.x.0 == range_a.x.1 && range_b.y.0 == range_b.y.1 {
                 let x = range_a.x.0;
                 let y = range_b.y.0;
-                p = Point::new(x, y);
+                let p = Point::new(x, y);
+                if range_a.contains(&p) && range_b.contains(&p) {
+                    let steps = (p.y - range_a.y.0).abs() + (p.x - range_b.x.0).abs();
+                    intersections.push( (p, steps + steps_a + steps_b) )
+                };
             } else if range_a.y.0 == range_a.y.1 && range_b.x.0 == range_b.x.1 {
                 let x = range_b.x.0;
                 let y = range_a.y.0;
-                p = Point::new(x, y);
-            } else {
-                continue;
+                let p = Point::new(x, y);
+                if range_a.contains(&p) && range_b.contains(&p) {
+                    let steps = (p.x - range_a.x.0).abs() + (p.y - range_b.y.0).abs();
+                    intersections.push( (p, steps + steps_a + steps_b) )
+                };
             }
-            
-            if range_a.contains(&p) && range_b.contains(&p) { intersections.push(p) };
 
-            wire_b.next();
+            steps_b += get_steps(&range_b);
         }
+
+        steps_a += get_steps(&range_a);
     }
 
     intersections
+}
+
+fn get_steps(range: &Range2D<i32>) -> i32 {
+    if range.x.0 == range.x.1 {
+        (range.y.1 - range.y.0).abs()
+    } else if range.y.0 == range.y.1 {
+        (range.x.1 - range.x.0).abs()
+    } else {
+        panic!("Not a line range")
+    }
 }
