@@ -6,11 +6,7 @@ fn main() {
     let lower: i32 = range.next().unwrap().parse().unwrap();
     let upper: i32 = range.next().unwrap().parse().unwrap();
 
-    dbg!(lower);
-    dbg!(upper);
-
     let (part_1, part_2) = valid_passwords(lower, upper);
-
     println!("Part 1: {part_1}");
     println!("Part 2: {part_2}");
     
@@ -26,9 +22,6 @@ fn valid_passwords(lower: i32, upper: i32) -> (i32, i32) {
     let mut num = lower;
 
     'pwd_loop: while num <= upper {
-        if num - lower < 100 {
-            dbg!(num);
-        }
         let mut pwd = num;
         
         // Ascending
@@ -46,8 +39,16 @@ fn valid_passwords(lower: i32, upper: i32) -> (i32, i32) {
 
             if digit > last {
                 // Skip range of numbers depending on the place
-                dbg!(place);
-                num += 10_i32.pow(place - 1);
+                // e.g. 133155 -> 133333
+                // Using the place variable, find out how much to increase the number by, i.e.
+                // - digit is 3, place will be 3
+                // - loop 3 - 1 times to create a multiplier of 111
+                // - use the place to find out the base number 133155 - 10**3 = 155
+                // - increment value = digit * multiplier - base = 3 * 111 - 155
+                let base = num % 10_i32.pow(place);
+                let mut mult = 1;
+                for _ in 1..place { mult = mult * 10 + 1 };
+                num += digit * mult - base;
                 continue 'pwd_loop;
             }
 
@@ -85,17 +86,19 @@ fn valid_passwords(lower: i32, upper: i32) -> (i32, i32) {
     (part_1, part_2)
 }
 
+#[allow(dead_code)]
 #[derive(PartialEq, Debug)]
 enum Validity {
     Invalid,
     PartOne,
     PartOneAndTwo,
 }
-// Three return
+
+#[allow(dead_code)]
 fn is_valid(mut pwd: i32) -> Validity {
     let mut last = 10;
     let mut chain = 1;
-
+    
     // Boolean conditions
     let mut same_digits = false;
     let mut chain_length_two = false;
@@ -103,7 +106,7 @@ fn is_valid(mut pwd: i32) -> Validity {
         let digit = pwd % 10;
         if digit > last { return Validity::Invalid };
         pwd /= 10;
-
+        
         if !chain_length_two {
             if digit == last {
                 // Increment chain length
