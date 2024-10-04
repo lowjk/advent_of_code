@@ -22,8 +22,11 @@
 // Later, convert to range for the contains() method
 //
 use aoc::{self, Point, Range2D};
+use std::time::Instant;
 
 fn main() {
+    let now = Instant::now();
+
     let mut lines = aoc::input(2019, 3).expect("No valid input given");
     
     let a = get_ranges(&get_directions(&mut lines));
@@ -48,6 +51,9 @@ fn main() {
         .unwrap();
 
     println!("Part 2: {min_steps}");
+
+    let total_time = now.elapsed();
+    println!("Total time: {}μs", total_time.as_micros());
 }
 
 fn get_directions(lines: &mut impl Iterator<Item = String>) -> Vec<String> {

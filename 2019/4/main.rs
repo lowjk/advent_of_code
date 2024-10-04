@@ -3,6 +3,7 @@ use std::time::Instant;
 
 fn main() {
     let now = Instant::now();
+
     let line = aoc::input(2019, 4).expect("No valid input found").next().unwrap();
     let mut range = line.split('-');
     let lower: i32 = range.next().unwrap().parse().unwrap();
@@ -15,7 +16,7 @@ fn main() {
 //    let validities: Vec<Validity> = (lower..(upper+1)).map( |x| is_valid(x) ).collect();
 //    println!("Part 1: {}", validities.iter().filter( |&x| *x != Validity::Invalid ).count());
 //    println!("Part 2: {}", validities.iter().filter( |&x| *x == Validity::PartOneAndTwo ).count());
-    
+
     let total_time = now.elapsed();
     println!("Total time: {}μs", total_time.as_micros());
 }

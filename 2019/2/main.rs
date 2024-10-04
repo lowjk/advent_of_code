@@ -1,6 +1,9 @@
 use aoc;
+use std::time::Instant;
 
 fn main() {
+    let now = Instant::now();
+
     let line = aoc::input(2019, 2)
         .expect("No valid input given")
         .next()
@@ -21,6 +24,9 @@ fn main() {
             }
         }
     }
+
+    let total_time = now.elapsed();
+    println!("Total time: {}μs", total_time.as_micros());
 }
 
 fn run(intcode_program: &[usize], noun: usize, verb: usize) -> usize {
