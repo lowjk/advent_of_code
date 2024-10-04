@@ -1,7 +1,10 @@
 use aoc;
+use std::time::Instant;
 use std::collections::VecDeque;
 
 fn main() {
+    let now = Instant::now();
+    
     let line = aoc::input(2019, 5)
         .expect("No valid input given")
         .next()
@@ -11,9 +14,11 @@ fn main() {
         .split(',')
         .map( |x| x.parse::<i32>().unwrap() )
         .collect();
-    
+
+    // If turned on, run() function logs output of each diagnostic test and the instruction pointers of the instructions that the test ran
+    // This can be viewed by calling dbg!() on the return value of run()
     // If turned off, only outputs the final diagnostic code before the halt
-    let logging = true;
+    let logging = false;
 
     let output = run(&intcode_program, &VecDeque::from([1]), logging);
     let diagnostic_code = output.last().unwrap().output.unwrap();
@@ -22,6 +27,9 @@ fn main() {
     let output = run(&intcode_program, &VecDeque::from([5]), logging);
     let diagnostic_code = output.last().unwrap().output.unwrap();
     println!("Part 2: {diagnostic_code}");
+    
+    let total_time = now.elapsed();
+    println!("Total time: {}µs", total_time.as_micros());
 }
 
 #[derive(PartialEq, Debug)]
@@ -100,6 +108,8 @@ impl DiagnosticTest {
     }
 }
 
+// TODO: Expected number of inputs is one, so replace VecDeque with integer and add checker to ensure
+// the input isn't used more than once, i.e. there is only one instruction with opcode 3
 fn run(intcode_program: &[i32], inputs: &VecDeque<i32>, logging: bool) -> Vec<DiagnosticTest> {
     // Copy program and inputs so as to not modify original
     let mut prog = intcode_program.to_vec();
