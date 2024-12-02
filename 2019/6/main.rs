@@ -1,21 +1,14 @@
+use aoc;
 use std::time::Instant;
 use std::collections::{HashMap, HashSet, BinaryHeap};
 use std::cmp::Ordering;
-use std::{
-    fs::File,
-    io::{prelude::*, BufReader},
-};
 
 type NodeMap = HashMap<String, HashMap<String, i32>>;
 
 fn main() {
     let now = Instant::now();
-
-    // let lines = aoc::input(2019, 6).expect("No valid input given");
-
-    let file = File::open("input.txt").expect("no such file");
-    let buf = BufReader::new(file);
-    let mut lines = buf.lines().map(|l| l.expect("Could not parse line"));
+    
+    let mut lines = aoc::input(2019, 6).expect("No valid input given");
     let mut nodes = build_nodes(&mut lines);
 
     bfs(&mut nodes, "COM", None);
