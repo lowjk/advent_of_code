@@ -11,8 +11,11 @@ left_list = []
 right_list = []
 for line in aoc.input(2024, 1):
     left_no, right_no = map(int, line.split())
-    bisect.insort(left_list, left_no)
-    bisect.insort(right_list, right_no)
+    left_list.append(left_no)
+    right_list.append(right_no)
+
+left_list.sort()
+right_list.sort()
 
 distances = [abs(a - b) for a, b in zip(left_list, right_list)]
 print("Part 1:", sum(distances))
