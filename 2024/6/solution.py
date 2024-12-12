@@ -34,7 +34,15 @@ def rot270(d):
 def move(p, d):
     return (p[0] + d[0], p[1] + d[1])
 
-def move_guard(pos, dir, history=set(), visited=set(), obstacles=set(), unique_obstacles=set(), to_place=1):
+def move_guard(pos, dir, history=None, visited=None, obstacles=None, unique_obstacles=None, to_place=1):
+    if history is None:
+        history = set()
+    if visited is None:
+        visited = set()
+    if obstacles is None:
+        obstacles = set()
+    if unique_obstacles is None:
+        unique_obstacles = set()
     while True:
         if (pos, dir) in history:
             unique_obstacles.add(frozenset(obstacles))
@@ -52,7 +60,7 @@ def move_guard(pos, dir, history=set(), visited=set(), obstacles=set(), unique_o
             dir = rot270(dir)
             next_pos = pos
         
-        if to_place > 0 and next_pos != pos and next_pos not in visited and tuple(obstacles | {next_pos}) not in unique_obstacles:
+        if to_place > 0 and next_pos != pos and next_pos not in visited:
             move_guard(pos, rot270(dir), history.copy(), visited.copy(), obstacles | {next_pos}, unique_obstacles, to_place - 1)
 
         pos = next_pos
