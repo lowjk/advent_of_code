@@ -29,4 +29,5 @@ def input(year, day):
         sys.exit(f"Could not find input file: {file}")
 
     with open(file, 'r') as fh:
-        return [line.rstrip('\n') for line in fh]
+        for line in fh:
+            yield line.rstrip('\n')

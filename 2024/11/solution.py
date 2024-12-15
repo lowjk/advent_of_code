@@ -6,7 +6,7 @@ import functools
 
 solution_start = datetime.datetime.now()
 
-stones = list(map(int, aoc.input(2024, 11)[0].split()))
+stones = list(map(int, next(aoc.input(2024, 11)).split()))
 
 # Returns the number of stones that a stone produces after a certain number of blinks
 @functools.cache

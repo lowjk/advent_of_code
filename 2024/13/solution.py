@@ -6,7 +6,7 @@ import re
 
 solution_start = datetime.datetime.now()
 
-lines = aoc.input(2024, 13)
+lines = tuple(aoc.input(2024, 13))
 
 def integer_linalg_solver(a, b):
     (x1, y1), (x2, y2) = a

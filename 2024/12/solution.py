@@ -6,7 +6,7 @@ import itertools
 
 solution_start = datetime.datetime.now()
 
-grid = aoc.input(2024, 12)
+grid = tuple(aoc.input(2024, 12))
 m = len(grid)
 n = len(grid[0])
 

@@ -5,7 +5,7 @@ import aoc
 
 solution_start = datetime.datetime.now()
 
-grid = aoc.input(2024, 6)
+grid = tuple(aoc.input(2024, 6))
 
 m = len(grid)
 n = len(grid[0])

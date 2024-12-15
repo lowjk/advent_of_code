@@ -5,7 +5,7 @@ import aoc
 
 solution_start = datetime.datetime.now()
 
-line = list(map(int, aoc.input(2024, 9)[0]))
+line = list(map(int, next(aoc.input(2024, 9))))
 
 f_id = 0
 files = True
