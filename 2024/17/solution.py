@@ -5,6 +5,9 @@
 # Example reverse engineering solution (only works with specific input)
 # https://reddit.com/r/adventofcode/comments/1hg38ah/2024_day_17_solutions/m2h2534/
 # https://github.com/PetitCoinCoin/advent-of-code-24/blob/main/day_17.py
+# 
+# Genetic algorithms
+# https://reddit.com/r/adventofcode/comments/1hg6orl/2024_day_17_part_2_did_anyone_else_solve_part_2/
 
 import datetime
 import aoc
