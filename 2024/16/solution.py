@@ -26,11 +26,9 @@ for i, line in enumerate(aoc.input(2024, 16)):
 dirs = ((0, 1), (1, 0), (0, -1), (-1, 0))
 best_scores = dict()
 best_score = float('inf')
-path = dict()
-paths = list()
-queue = [(0, S, (0, 1), id(path), path)]
+queue = [(0, S, (0, 1))]
 while queue:
-    (score, p, prev_d, _, path) = heapq.heappop(queue)
+    (score, p, prev_d) = heapq.heappop(queue)
     # Terminate search if score exceeds best score
     if score > best_score:
         break
@@ -41,57 +39,41 @@ while queue:
     # Add path to paths list if end is reached, update best score for first path found
     if p == E:
         best_score = min(score, best_score)
-        path[p] = prev_d
-        paths.append(path)
         continue
     for d in dirs:
         p_next = (p[0] + d[0], p[1] + d[1])
         if p_next not in tiles or prev_d == (-d[0], -d[1]):
             continue
+        if d != prev_d:
+            best_scores[(p, d)] = min(best_scores[(p, d)], score + 1000) if (p, d) in best_scores else score + 1000
         new_score = score + 1 + 1000 * (prev_d != d)
         # Only explore next tile if score for next tile is optimal
         if (p_next, d) not in best_scores or new_score <= best_scores[(p_next, d)]:
-            new_path = path.copy()
-            new_path[p] = d
-            heapq.heappush(queue, (new_score, p_next, d, id(new_path), new_path))
+            heapq.heappush(queue, (new_score, p_next, d))
 
-def print_part1():
-    for i in range(m):
-        row = ""
-        for j in range(n):
-            if (i, j) == S:
-                row += "\x1b[1mS\x1b[0m"
-            elif (i, j) == E:
-                row += "\x1b[1mE\x1b[0m"
-            elif (i, j) in paths[0]:
-                row += {(0, 1): '>', (1, 0): 'v', (0, -1): '<', (-1, 0): '^'}[paths[0][(i, j)]]
-            elif (i, j) in tiles:
-                row += '.'
-            else:
-                row += '#'
-        print(row)
-
-# print_part1()
 print("Part 1:", best_score)
 
-tiles_on_best_paths = set()
-for path in paths:
-    tiles_on_best_paths |= set(path.keys())
+# Backtrack from the end to find the path, only accepting tiles if they have a best score of -1 or -1001 from the previous tile
+queue = [(E, d) for d in dirs if (E, d) in best_scores and best_scores[(E, d)] == best_score]
+visited = set()
+unique = set()
+while queue:
+    p, d = queue.pop()
+    if p in visited:
+        continue
+    visited.add((p, d))
+    unique.add(p)
+    score = best_scores[(p, d)]
+    for d_prev in dirs:
+        p_prev = (p[0] - d[0], p[1] - d[1])
+        # Reverse or not optimal
+        if d_prev == (-d[0], -d[1]) or (p_prev, d_prev) not in best_scores:
+            continue
+        if ((d_prev == d and best_scores[(p_prev, d_prev)] == score - 1) or # Straight
+            (best_scores[(p_prev, d_prev)] == score - 1001)):               # Perpendicular
+            queue.append((p_prev, d_prev))
 
-def print_part2():
-    for i in range(m):
-        row = ""
-        for j in range(n):
-            if (i, j) in tiles_on_best_paths:
-                row += 'O'
-            elif (i, j) in tiles:
-                row += '.'
-            else:
-                row += '#'
-        print(row)
-
-# print_part2()
-print("Part 2:", len(tiles_on_best_paths))
+print("Part 2:", len(unique))
 
 solution_end = datetime.datetime.now()
 solution_runtime = solution_end - solution_start
