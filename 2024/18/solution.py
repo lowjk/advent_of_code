@@ -26,7 +26,7 @@ def out_of_bounds(p):
 
 # A* algorithm using the heuristic steps + distance to end
 @functools.cache
-def astar(corrupted):
+def astar(corrupted, weights=(1, 1)):
     visited = set()
     steps = 0
     queue = [(2 * grid_size, steps, start)]
@@ -41,8 +41,11 @@ def astar(corrupted):
             p_next = (p[0] + d[0], p[1] + d[1])
             if out_of_bounds(p_next) or p_next in corrupted or p_next in visited:
                 continue
-            distance_to_end = 2 * grid_size - (p_next[0] + p_next[1])
-            heapq.heappush(queue, (steps + 1 + distance_to_end, steps + 1, p_next))
+            def cost(w_g, w_h):
+                g = steps + 1                               # Number of steps taken
+                h= 2 * grid_size - (p_next[0] + p_next[1])  # Distance to end
+                return w_g * g + w_h * h
+            heapq.heappush(queue, (cost(*weights), steps + 1, p_next))
     return None
 
 print("Part 1:", astar(corrupted_bytes(n_bytes)))
@@ -54,13 +57,14 @@ m = (a + b) // 2
 
 # Find the boundary where adding an additonal byte prevents any solution from being found
 while a < m:
-    corrupted = corrupted_bytes(m)
-    extra_corrupted = corrupted_bytes(m + 1)
+    # Use greedy best-first-search since shortest path is not needed
+    path_found = astar(corrupted_bytes(m), weights=(0, 1))
+    path_found_extra_byte = astar(corrupted_bytes(m + 1), weights=(0, 1))
     # Solution found for both sets
-    if astar(corrupted) and astar(extra_corrupted):
+    if path_found and path_found_extra_byte:
         a = m
     # No solution found
-    elif not astar(corrupted) and not astar(extra_corrupted):
+    elif not path_found and not path_found_extra_byte:
         b = m
     # Solution found for first set, but adding the additional byte causes no solution to be found
     else:
