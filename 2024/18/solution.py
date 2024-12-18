@@ -43,7 +43,7 @@ def astar(corrupted, weights=(1, 1)):
                 continue
             def cost(w_g, w_h):
                 g = steps + 1                               # Number of steps taken
-                h= 2 * grid_size - (p_next[0] + p_next[1])  # Distance to end
+                h = 2 * grid_size - (p_next[0] + p_next[1])  # Distance to end
                 return w_g * g + w_h * h
             heapq.heappush(queue, (cost(*weights), steps + 1, p_next))
     return None

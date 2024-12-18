@@ -5,7 +5,6 @@ import aoc
 import heapq
 import functools
 import time
-import math
 
 solution_start = datetime.datetime.now()
 
@@ -26,7 +25,7 @@ def corrupted_bytes(n):
 def out_of_bounds(p):
     return any(x < 0 or x > grid_size for x in p)
 
-def print_image(corrupted, path, visited, to_explore):
+def print_image(corrupted, path, visited, unexplored):
     print("\x1b[H", end="")     # Move cursor to home position
     for i in range(grid_size + 1):
         row = ""
@@ -37,9 +36,9 @@ def print_image(corrupted, path, visited, to_explore):
             elif p in visited:
                 row += "\x1b[32mO\x1b[0m"
             elif p in corrupted:
-                row += '#'
-            elif p in to_explore:
-                row += 'O'
+                row += '\x1b[1m#\x1b[0m'
+            elif p in unexplored:
+                row += '\x1b[94mO\x1b[0m'
             else:
                 row += '.'
         print(row)
@@ -50,7 +49,7 @@ def print_image(corrupted, path, visited, to_explore):
 def astar(corrupted, weights=(1, 1), visualise=False):
     if visualise: print("\x1bc", end="")    # Clear screen
     visited = set()
-    to_explore = set()
+    unexplored = set()
     steps = 0
     path = set()
     queue = [(2 * grid_size, steps, start, path)]
@@ -59,8 +58,9 @@ def astar(corrupted, weights=(1, 1), visualise=False):
         if p in visited:
             continue
         visited.add(p)
+        unexplored.discard(p)
         if visualise:
-            print_image(corrupted, path, visited, to_explore)
+            print_image(corrupted, path, visited, unexplored)
         if p == end:
             return steps
         for d in ((0, 1), (1, 0), (0, -1), (-1, 0)):
@@ -69,10 +69,10 @@ def astar(corrupted, weights=(1, 1), visualise=False):
                 continue
             def cost(w_g, w_h):
                 g = steps + 1                               # Number of steps taken
-                h= 2 * grid_size - (p_next[0] + p_next[1])  # Distance to end
+                h = 2 * grid_size - (p_next[0] + p_next[1])  # Distance to end
                 return w_g * g + w_h * h
             heapq.heappush(queue, (cost(*weights), steps + 1, p_next, path | {p_next}))
-            to_explore.add(p_next)
+            unexplored.add(p_next)
 
     return None
 
