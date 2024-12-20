@@ -1,4 +1,3 @@
-use aoc;
 use std::time::Instant;
 use std::collections::HashMap;
 
@@ -34,12 +33,12 @@ fn main() {
     println!("Total time: {}μs", total_time.as_micros());
 }
 
-fn find_path(grid: &Vec<Vec<char>>, start: &[i32; 2], end: &[i32; 2]) -> Vec<[i32; 2]> {
+fn find_path(grid: &[Vec<char>], start: &[i32; 2], end: &[i32; 2]) -> Vec<[i32; 2]> {
     let mut prev = [i32::MAX, i32::MAX];
-    let mut p = start.clone();
+    let mut p = *start;
     let mut path = vec![];
     while p != *end {
-        path.push(p.clone());
+        path.push(p);
         for d in [[0, 1], [1, 0], [0, -1], [-1, 0]] {
             let p_next = [p[0] + d[0], p[1] + d[1]];
             if grid[p_next[0] as usize][p_next[1] as usize] != '#' && p_next != prev {
@@ -48,7 +47,7 @@ fn find_path(grid: &Vec<Vec<char>>, start: &[i32; 2], end: &[i32; 2]) -> Vec<[i3
             }
         }
     }
-    path.push(end.clone());
+    path.push(*end);
     path
 }
 
