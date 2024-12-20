@@ -1,0 +1,107 @@
+[package]
+name = "aoc_2024"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aoc = { path = "../libs/rust_libs" }
+
+[[bin]]
+name = "day_1"
+path = "./1/main.rs"
+
+[[bin]]
+name = "day_2"
+path = "./2/main.rs"
+
+[[bin]]
+name = "day_3"
+path = "./3/main.rs"
+
+[[bin]]
+name = "day_4"
+path = "./4/main.rs"
+
+[[bin]]
+name = "day_5"
+path = "./5/main.rs"
+
+[[bin]]
+name = "day_6"
+path = "./6/main.rs"
+
+[[bin]]
+name = "day_7"
+path = "./7/main.rs"
+
+[[bin]]
+name = "day_8"
+path = "./8/main.rs"
+
+[[bin]]
+name = "day_9"
+path = "./9/main.rs"
+
+[[bin]]
+name = "day_10"
+path = "./10/main.rs"
+
+[[bin]]
+name = "day_11"
+path = "./11/main.rs"
+
+[[bin]]
+name = "day_12"
+path = "./12/main.rs"
+
+[[bin]]
+name = "day_13"
+path = "./13/main.rs"
+
+[[bin]]
+name = "day_14"
+path = "./14/main.rs"
+
+[[bin]]
+name = "day_15"
+path = "./15/main.rs"
+
+[[bin]]
+name = "day_16"
+path = "./16/main.rs"
+
+[[bin]]
+name = "day_17"
+path = "./17/main.rs"
+
+[[bin]]
+name = "day_18"
+path = "./18/main.rs"
+
+[[bin]]
+name = "day_19"
+path = "./19/main.rs"
+
+[[bin]]
+name = "day_20"
+path = "./20/main.rs"
+
+[[bin]]
+name = "day_21"
+path = "./21/main.rs"
+
+[[bin]]
+name = "day_22"
+path = "./22/main.rs"
+
+[[bin]]
+name = "day_23"
+path = "./23/main.rs"
+
+[[bin]]
+name = "day_24"
+path = "./24/main.rs"
+
+[[bin]]
+name = "day_25"
+path = "./25/main.rs"
